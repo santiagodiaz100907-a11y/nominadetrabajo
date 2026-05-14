@@ -1,0 +1,128 @@
+/* ═══════════════════════════════════════════════════════
+   PRINT.CSS — Print styles
+   Sistema de Nómina y Asistencia
+   ═══════════════════════════════════════════════════════ */
+
+@media print {
+  /* ── Ocultar navegación y controles ── */
+  .sidebar,
+  .header,
+  .backdrop,
+  .hamburger,
+  .page-header-actions,
+  .quick-access,
+  .charts-grid,
+  .charts-grid-2,
+  .table-header,
+  .table-actions,
+  .row-actions,
+  .btn,
+  button,
+  .toast-container,
+  .modal-overlay,
+  .nav,
+  .tabs,
+  .no-print {
+    display: none !important;
+  }
+
+  /* ── Reset layout ── */
+  .app {
+    display: block !important;
+  }
+
+  .main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12px !important;
+  }
+
+  /* ── Mostrar área de impresión ── */
+  .page-section {
+    display: block !important;
+  }
+
+  .page-section:not(.print-target) {
+    display: none !important;
+  }
+
+  /* ── Tablas ── */
+  .data-table th {
+    background: #f0f0f0 !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .data-table td, .data-table th {
+    border: 1px solid #ccc !important;
+    padding: 6px 10px !important;
+  }
+
+  /* ── Reportes ── */
+  .report-preview {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .report-table th {
+    background: #333 !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .report-table td {
+    border: 1px solid #ccc !important;
+  }
+
+  .report-summary-item {
+    border: 1px solid #ccc !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── Metric cards para impresión ── */
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .metric-card {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    padding: 10px !important;
+  }
+
+  /* ── Evitar saltos ── */
+  .metric-card, .report-table, .data-table {
+    page-break-inside: avoid;
+  }
+
+  .page-title {
+    font-size: 18px !important;
+  }
+
+  /* ── Footer de impresión ── */
+  .print-footer {
+    display: block !important;
+    text-align: center;
+    font-size: 10px;
+    color: #999;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #ccc;
+  }
+}
+
+/* Ocultar footer de impresión en pantalla */
+.print-footer {
+  display: none;
+}

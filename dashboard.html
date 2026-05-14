@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard del Sistema de Nómina y Asistencia">
+  <title>Dashboard | Sistema de Nómina y Asistencia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <div class="sidebar-header">
+      <div class="logo"><i data-lucide="hard-hat"></i></div>
+      <div><div class="brand-name">Nómina</div><div class="brand-tagline">Asistencia & Pagos</div></div>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Menú principal">
+      <div class="nav-section-title" role="heading" aria-level="2">Principal</div>
+      <a href="#" class="nav-item active" data-section="dashboard" aria-current="page"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Dashboard</span></a>
+      <a href="#" class="nav-item" data-section="locator"><i data-lucide="compass" aria-hidden="true"></i><span>Localizador</span><kbd class="nav-kbd" aria-label="Atajo de teclado control K">⌘K</kbd></a>
+      <div class="nav-section-title" role="heading" aria-level="2">Catálogos</div>
+      <a href="#" class="nav-item" data-section="workers"><i data-lucide="users" aria-hidden="true"></i><span>Trabajadores</span></a>
+      <a href="#" class="nav-item" data-section="trades"><i data-lucide="briefcase" aria-hidden="true"></i><span>Oficios</span></a>
+      <a href="#" class="nav-item" data-section="obras"><i data-lucide="building-2" aria-hidden="true"></i><span>Obras</span></a>
+      <div class="nav-section-title" role="heading" aria-level="2">Operación</div>
+      <a href="#" class="nav-item" data-section="attendance"><i data-lucide="calendar-check-2" aria-hidden="true"></i><span>Asistencia</span><span class="nav-badge" aria-label="3 pendientes">3</span></a>
+      <a href="#" class="nav-item" data-section="nominas"><i data-lucide="layers" aria-hidden="true"></i><span>Nóminas</span></a>
+      <a href="#" class="nav-item" data-section="payroll"><i data-lucide="calculator" aria-hidden="true"></i><span>Cálculo</span></a>
+      <a href="#" class="nav-item" data-section="payments"><i data-lucide="banknote" aria-hidden="true"></i><span>Pagos</span></a>
+      <a href="#" class="nav-item" data-section="reports"><i data-lucide="file-text" aria-hidden="true"></i><span>Reportes</span></a>
+      <div class="nav-section-title" role="heading" aria-level="2">Administración</div>
+      <a href="#" class="nav-item" data-section="users"><i data-lucide="user-cog" aria-hidden="true"></i><span>Usuarios</span></a>
+      <a href="#" class="nav-item" data-section="settings"><i data-lucide="settings" aria-hidden="true"></i><span>Configuración</span></a>
+      <a href="#" class="nav-item" id="nav-logout"><i data-lucide="log-out" aria-hidden="true"></i><span>Salir</span></a>
+    </nav>
+    <div class="sidebar-footer">v1.0 · Sistema de Nómina</div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <button class="hamburger" id="hamburger" aria-label="Menú"><i data-lucide="menu"></i></button>
+      <div class="header-title">Dashboard</div>
+    </div>
+    <div class="header-right">
+      <div class="header-search"><i data-lucide="search"></i><input type="text" id="global-search" placeholder="Buscar trabajador, obra, oficio..."></div>
+      <div style="position:relative">
+        <button class="icon-btn" id="btn-notifications" aria-label="Notificaciones"><i data-lucide="bell"></i><span class="badge-dot"></span></button>
+        <div class="notifications-panel" id="notifications-panel">
+          <div class="notif-header">Notificaciones</div>
+          <div class="notif-list">
+            <div class="notif-item"><div class="notif-dot"></div><div class="notif-content"><div class="notif-text">3 trabajadores sin asistencia registrada esta semana</div><div class="notif-time">Hace 2 horas</div></div></div>
+            <div class="notif-item"><div class="notif-dot"></div><div class="notif-content"><div class="notif-text">Nómina semanal lista para revisión</div><div class="notif-time">Hace 5 horas</div></div></div>
+            <div class="notif-item"><div class="notif-dot" style="background:var(--yellow)"></div><div class="notif-content"><div class="notif-text">8 pagos pendientes por procesar</div><div class="notif-time">Ayer</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative">
+        <button class="user-chip" id="user-chip">
+          <div class="avatar">BD</div>
+          <div class="user-chip-info"><span class="name">Bruno Díaz</span><span class="role">Administrador</span></div>
+        </button>
+        <div class="user-dropdown" id="user-dropdown">
+          <button class="user-dropdown-item" onclick="App.showSection('settings')"><i data-lucide="settings"></i>Configuración</button>
+          <div class="user-dropdown-divider"></div>
+          <button class="user-dropdown-item danger" id="btn-logout"><i data-lucide="log-out"></i>Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main" id="main-content" role="main" tabindex="-1">
+    <!-- ══ DASHBOARD SECTION ══ -->
+    <section class="page-section active" id="section-dashboard">
+      <div class="page-header">
+        <div><h1 class="page-title">Resumen general</h1><p class="page-subtitle">Semana del 28 abr al 3 may, 2026 · 6 obras activas</p></div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary" id="btn-export-header"><i data-lucide="download"></i>Exportar</button>
+          <button class="btn btn-primary" id="btn-new-week"><i data-lucide="plus"></i>Nueva semana</button>
+        </div>
+      </div>
+      <section class="metrics-grid">
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Trabajadores activos</span><div class="metric-icon blue"><i data-lucide="users"></i></div></div><div class="metric-value" id="metric-active-workers">--</div><div class="metric-trend up"><i data-lucide="trending-up"></i>Actualizados en tiempo real</div></div>
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Oficios registrados</span><div class="metric-icon blue"><i data-lucide="briefcase"></i></div></div><div class="metric-value" id="metric-total-trades">--</div><div class="metric-trend"><i data-lucide="check-circle-2"></i>Catálogo completo</div></div>
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Nómina semanal estimada</span><div class="metric-icon green"><i data-lucide="calendar"></i></div></div><div class="metric-value" id="metric-weekly-estimated">--</div><div class="metric-trend"><i data-lucide="info"></i>Suma de pago semanal base</div></div>
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Nómina semanal real</span><div class="metric-icon green"><i data-lucide="receipt"></i></div></div><div class="metric-value" id="metric-weekly-real">--</div><div class="metric-trend down"><i data-lucide="trending-down"></i>Ajustada por asistencia</div></div>
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Nómina mensual estimada</span><div class="metric-icon green"><i data-lucide="calendar-days"></i></div></div><div class="metric-value" id="metric-monthly-estimated">--</div><div class="metric-trend up"><i data-lucide="trending-up"></i>Proyección mensual</div></div>
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Asistencia promedio</span><div class="metric-icon blue"><i data-lucide="check-square"></i></div></div><div class="metric-value" id="metric-attendance-rate">--</div><div class="metric-trend up"><i data-lucide="trending-up"></i>Tasa de asistencia semanal</div></div>
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Faltas registradas</span><div class="metric-icon red"><i data-lucide="x-circle"></i></div></div><div class="metric-value" id="metric-absences">--</div><div class="metric-trend down"><i data-lucide="trending-down"></i>Total de la semana</div></div>
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Pagos pendientes</span><div class="metric-icon yellow"><i data-lucide="clock"></i></div></div><div class="metric-value" id="metric-pending-payments">--</div><div class="metric-trend"><span class="badge badge-yellow">Estimado</span></div></div>
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Anticipos del mes</span><div class="metric-icon yellow"><i data-lucide="hand-coins"></i></div></div><div class="metric-value" id="metric-advances">--</div><div class="metric-trend"><i data-lucide="info"></i>Estimado del mes</div></div>
+        <div class="metric-card"><div class="metric-card-top"><span class="metric-label">Costo por obra activa</span><div class="metric-icon gray"><i data-lucide="building-2"></i></div></div><div class="metric-value" id="metric-cost-per-site">--</div><div class="metric-trend"><i data-lucide="info"></i>Promedio semanal · 6 obras</div></div>
+      </section>
+      <section class="quick-access">
+        <h2 class="section-title">Accesos rápidos</h2>
+        <div class="quick-buttons">
+          <button class="quick-btn" id="quick-add-worker"><div class="qb-icon"><i data-lucide="user-plus"></i></div><div><div class="qb-title">Agregar trabajador</div><div class="qb-sub">Alta de personal</div></div></button>
+          <button class="quick-btn" id="quick-attendance"><div class="qb-icon"><i data-lucide="calendar-check-2"></i></div><div><div class="qb-title">Capturar asistencia</div><div class="qb-sub">Semana en curso</div></div></button>
+          <button class="quick-btn" id="quick-payroll"><div class="qb-icon"><i data-lucide="calculator"></i></div><div><div class="qb-title">Calcular nómina</div><div class="qb-sub">Cálculo semanal</div></div></button>
+          <button class="quick-btn" id="quick-payment"><div class="qb-icon"><i data-lucide="banknote"></i></div><div><div class="qb-title">Registrar pago</div><div class="qb-sub">Liquidación a trabajador</div></div></button>
+          <button class="quick-btn" id="quick-report"><div class="qb-icon"><i data-lucide="printer"></i></div><div><div class="qb-title">Reporte semanal</div><div class="qb-sub">Imprimir o PDF</div></div></button>
+          <button class="quick-btn" id="quick-monthly"><div class="qb-icon"><i data-lucide="calendar-days"></i></div><div><div class="qb-title">Nómina mensual</div><div class="qb-sub">Vista acumulada</div></div></button>
+        </div>
+      </section>
+      <section class="charts-grid">
+        <div class="chart-card chart-tall"><div class="chart-card-header"><div><div class="chart-title">Nómina semanal histórica</div><div class="chart-subtitle">Últimas 8 semanas (MXN)</div></div><span class="chart-pill">+12.4%</span></div><div class="chart-canvas-wrapper"><canvas id="chartWeeklyHistory"></canvas></div></div>
+        <div class="chart-card chart-tall"><div class="chart-card-header"><div><div class="chart-title">Asistencia vs faltas</div><div class="chart-subtitle">Semana en curso</div></div><span class="chart-pill">92.6%</span></div><div class="chart-canvas-wrapper"><canvas id="chartAttendance"></canvas></div></div>
+      </section>
+      <section class="charts-grid-2">
+        <div class="chart-card chart-tall"><div class="chart-card-header"><div><div class="chart-title">Trabajadores por oficio</div><div class="chart-subtitle">Distribución del personal activo</div></div></div><div class="chart-canvas-wrapper"><canvas id="chartTradesCount"></canvas></div></div>
+        <div class="chart-card chart-tall"><div class="chart-card-header"><div><div class="chart-title">Costo semanal por oficio</div><div class="chart-subtitle">Nómina agrupada por especialidad</div></div></div><div class="chart-canvas-wrapper"><canvas id="chartTradesCost"></canvas></div></div>
+      </section>
+      <section><div class="chart-card"><div class="chart-card-header"><div><div class="chart-title">Evolución mensual de nómina</div><div class="chart-subtitle">Últimos 6 meses · calculado vs pagado</div></div><span class="chart-pill">+5.2%</span></div><div class="chart-canvas-wrapper" style="min-height:280px"><canvas id="chartMonthly"></canvas></div></div></section>
+    </section>
+
+    <!-- ══ DYNAMIC SECTIONS ══ -->
+    <section class="page-section" id="section-workers" aria-labelledby="page-title-workers"></section>
+    <section class="page-section" id="section-trades"></section>
+    <section class="page-section" id="section-attendance"></section>
+    <section class="page-section" id="section-locator" aria-label="Localizador rápido"></section>
+    <section class="page-section" id="section-nominas"></section>
+    <section class="page-section" id="section-nomina-detail"></section>
+    <section class="page-section" id="section-payroll"></section>
+    <section class="page-section" id="section-reports"></section>
+    <section class="page-section" id="section-settings"></section>
+    <section class="page-section" id="section-obras"></section>
+    <section class="page-section" id="section-payments"></section>
+    <section class="page-section" id="section-users"></section>
+  </main>
+</div>
+
+<!-- Modals container -->
+<div id="modals-container"></div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Print footer -->
+<div class="print-footer">Sistema de Nómina y Asistencia v1.0 — Documento generado automáticamente</div>
+
+<!-- JS -->
+<script src="js/data.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/export.js"></script>
+<script src="js/workers.js"></script>
+<script src="js/trades.js"></script>
+<script src="js/attendance.js"></script>
+<script src="js/payroll.js"></script>
+<script src="js/nominas.js"></script>
+<script src="js/obras.js"></script>
+<script src="js/payments.js"></script>
+<script src="js/users.js"></script>
+<script src="js/locator.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+// ── Inject dynamic sections ──
+document.getElementById('section-workers').innerHTML = Sections.workers();
+document.getElementById('section-trades').innerHTML = Sections.trades();
+document.getElementById('section-attendance').innerHTML = Sections.attendance();
+document.getElementById('section-locator').innerHTML = Sections.locator();
+document.getElementById('section-nominas').innerHTML = Sections.nominas();
+document.getElementById('section-nomina-detail').innerHTML = `<div id="nomina-detail-content"></div>`;
+document.getElementById('section-payroll').innerHTML = Sections.payroll();
+document.getElementById('section-reports').innerHTML = Sections.reports();
+document.getElementById('section-settings').innerHTML = Sections.settings();
+document.getElementById('section-obras').innerHTML = Sections.obras();
+document.getElementById('section-payments').innerHTML = Sections.payments();
+document.getElementById('section-users').innerHTML = Sections.users();
+document.getElementById('modals-container').innerHTML = Sections.modals();
+
+// ── Chart.js defaults — Elegant palette ──
+Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#475569';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.boxWidth = 8;
+Chart.defaults.plugins.legend.labels.boxHeight = 8;
+Chart.defaults.plugins.tooltip.backgroundColor = '#0F172A';
+Chart.defaults.plugins.tooltip.padding = 12;
+Chart.defaults.plugins.tooltip.cornerRadius = 10;
+Chart.defaults.plugins.tooltip.boxPadding = 4;
+Chart.defaults.plugins.tooltip.titleFont = { weight: '700', size: 12.5 };
+Chart.defaults.plugins.tooltip.bodyFont = { size: 12 };
+
+const fmtMXN = v => '$' + v.toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
+const fmtK = v => '$' + (v/1000).toFixed(0) + 'K';
+
+// Elegant palette tokens
+const C = {
+  primary: '#1E293B',
+  primaryLight: 'rgba(30,41,59,0.08)',
+  accent: '#B8956F',
+  accentLight: 'rgba(184,149,111,0.10)',
+  sage: '#5C7F6F',
+  burgundy: '#9F4F4F',
+  cyan: '#4A6FA5',
+  grid: '#EDE9E0'
+};
+
+new Chart(document.getElementById('chartWeeklyHistory'), {
+  type:'bar', data:{labels:['S-7','S-6','S-5','S-4','S-3','S-2','S-1','Actual'],
+  datasets:[{label:'Nómina pagada',data:[78400,81200,83500,85100,86200,87800,88900,89275],backgroundColor:C.primary,borderRadius:8,maxBarThickness:38,hoverBackgroundColor:C.accent}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtMXN(c.parsed.y)}}},scales:{y:{beginAtZero:true,grid:{color:C.grid},ticks:{callback:v=>fmtK(v)}},x:{grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('chartAttendance'), {
+  type:'doughnut', data:{labels:['Presentes','Medios días','Permisos','Faltas'],
+  datasets:[{data:[240,12,8,14],backgroundColor:[C.primary, C.accent, C.sage, C.burgundy],borderWidth:3,borderColor:'#FFF'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom',labels:{padding:14,font:{size:11.5}}},tooltip:{callbacks:{label:c=>{const t=c.dataset.data.reduce((a,b)=>a+b,0);return` ${c.label}: ${c.parsed} (${((c.parsed/t)*100).toFixed(1)}%)`}}}}}
+});
+
+new Chart(document.getElementById('chartTradesCount'), {
+  type:'bar', data:{labels:['Albañil','Ayudante','Plomero','Electricista','Carpintero','Pintor','Soldador','Supervisor'],
+  datasets:[{label:'Trabajadores',data:[12,14,4,5,3,4,3,3],backgroundColor:C.primary,borderRadius:8,maxBarThickness:22,hoverBackgroundColor:C.accent}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:C.grid},ticks:{stepSize:2}},y:{grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('chartTradesCost'), {
+  type:'bar', data:{labels:['Albañil','Ayudante','Plomero','Electricista','Carpintero','Pintor','Soldador','Supervisor'],
+  datasets:[{label:'Costo',data:[21600,19600,8000,11000,6000,6800,6600,9000],backgroundColor:C.accent,borderRadius:8,maxBarThickness:30,hoverBackgroundColor:'#8B6F4E'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fmtMXN(c.parsed.y)}}},scales:{y:{beginAtZero:true,grid:{color:C.grid},ticks:{callback:v=>fmtK(v)}},x:{grid:{display:false},ticks:{maxRotation:30,minRotation:30,font:{size:11}}}}}
+});
+
+new Chart(document.getElementById('chartMonthly'), {
+  type:'line', data:{labels:['Nov 2025','Dic 2025','Ene 2026','Feb 2026','Mar 2026','Abr 2026'],
+  datasets:[
+    {label:'Nómina calculada',data:[358000,372500,381200,395800,402400,417412],borderColor:C.primary,backgroundColor:C.primaryLight,borderWidth:2.5,pointBackgroundColor:C.primary,pointBorderColor:'#FFF',pointBorderWidth:2,pointRadius:4,tension:0.35,fill:true},
+    {label:'Total pagado',data:[351200,366000,376500,388900,396100,408572],borderColor:C.accent,backgroundColor:C.accentLight,borderWidth:2.5,pointBackgroundColor:C.accent,pointBorderColor:'#FFF',pointBorderWidth:2,pointRadius:4,tension:0.35,fill:true}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',align:'end',labels:{padding:16}},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtMXN(c.parsed.y)}}},scales:{y:{beginAtZero:false,grid:{color:C.grid},ticks:{callback:v=>fmtK(v)}},x:{grid:{display:false}}}}
+});
+</script>
+</body>
+</html>
